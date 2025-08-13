@@ -13,7 +13,7 @@ app.get(
 )
 
 app.get(    
-    '/first',(req,res)=>{
+    '/api/first',(req,res)=>{
        const jokes=[
             {
                 id:"1",
@@ -36,8 +36,8 @@ app.get(
                 content:"This is the fourth joke"
             }
         ]
-        res.send(jokes)
-        // res.json(jokes)
+        // res.send(jokes)
+        res.json(jokes)
     })
 
 app.listen(port, ()=>{

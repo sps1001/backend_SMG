@@ -8,8 +8,10 @@ function App() {
   const [joke, jokecount] = useState([])
 
 useEffect(()=>{
-  axios.get('http://localhost:3500/first')
+  // axios.get('http://localhost:3500/first')
+  axios.get('/api/first')
   .then(response => {
+    console.log(response.data);
     jokecount(response.data);
   })
   .catch(error => {
@@ -20,14 +22,14 @@ useEffect(()=>{
   return (
     <div>
       <h1>Sahil The Goat</h1>
-      <ul>
+      <ol>
         {joke.map(j => (
           <li key={j.id}>
             <h2>{j.title}</h2>
             <p>{j.content}</p>
           </li>
         ))}
-      </ul>
+      </ol>
     </div>
   );
 }
