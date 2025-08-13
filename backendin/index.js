@@ -12,7 +12,7 @@ app.get(
     }
 )
 
-app.get(
+app.get(    
     '/first',(req,res)=>{
        const jokes=[
             {
